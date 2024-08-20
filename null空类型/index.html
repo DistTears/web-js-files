@@ -1,0 +1,35 @@
+<!-- 
+一.null-空类型：
+1.介绍：
+JavaScript中的null仅仅是一个代表"无"，"空"的特殊值
+2.null与undefined的区别：
+(1).undefined表示没有赋值
+(2).null表示赋值了，但是内容为空
+3.特殊场景：
+(1).将来有个变量里面存放的是一个对象，但是对象还没创建好，可以先给个null
+4.计算：
+null表示空，当+1的时候表示1
+undefined表示不存在，当+1的时候表示NaN，还是不存在计算错误
+=======================================================================
+
+-->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>空类型null</title>
+</head>
+
+<body>
+  <script>
+    // 空类型
+    let num = null
+    document.write(num)
+    // null的计算
+    document.write(num + 1)//1
+  </script>
+</body>
+
+</html>
