@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>渲染表格案例</title>
+  <style>
+    /* 设置标题属性 */
+    h2 {
+      text-align: center;
+    }
+
+    /* 设置表格属性 */
+    table {
+      /* 设置边距 */
+      margin: 0 auto;
+      padding: 5px 20px;
+      /* 设置边界 */
+      border: 2px solid black;
+      /* 合并边框线 */
+      border-collapse: collapse;
+    }
+
+    /* 设置单元格属性 */
+    th,
+    td {
+      /* 设置边界 */
+      border: 1px solid black;
+      /* 设置边距 */
+      padding: 5px 20px;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- 创建标题 -->
+  <h2>货物信息</h2>
+  <!-- 创建表格 -->
+  <!-- <table>
+    <tr>
+      <th>货物名称</th>
+      <th>货物单价</th>
+      <th>货物数量</th>
+      <th>货物总价</th>
+      <th>收货地址</th>
+    </tr>
+    <tr>
+      <td>小米手机</td>
+      <td>1000元</td>
+      <td>20</td>
+      <td>20000元</td>
+      <td>郑州财经学院</td>
+    </tr>
+  </table> -->
+  <script>
+    // 创建输入框
+    let price = prompt('请输入单价')
+    let num = prompt('请输入数量')
+    let address = prompt('请输入地址')
+    // 计算总额
+    let total = +price * +num
+    // 打印(模板字符串)
+    document.write(`
+     <table>
+    <tr>
+      <th>货物名称</th>
+      <th>货物单价</th>
+      <th>货物数量</th>
+      <th>货物总价</th>
+      <th>收货地址</th>
+    </tr>
+    <tr>
+      <td>小米手机</td>
+      <td>${price}元</td>
+      <td>${num}</td>
+      <td>${total}元</td>
+      <td>${address}</td>
+    </tr>
+  </table>
+    `)
+  </script>
+</body>
+
+</html>
