@@ -1,0 +1,33 @@
+<!-- 
+一.for循环：
+1.作用：
+重复执行代码
+2.好处：
+把声明起始值，循环条件，变化值写到一起，让人一目了然，它是最常使用的循环形式
+3.基本语法：
+for (变量初始值; 终止条件; 变量变化量){
+   //循环体
+} 
+======================================================================================
+-->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>for循环</title>
+</head>
+
+<body>
+  <script>
+    // for循环测试-遍历数组
+    let arr = [1, 2, 3, 4, 5, 6, 7, 8]
+    for (let index = 0; index < arr.length; index++) {
+      const element = arr[index];
+      document.write(element + '<br>')
+    }
+  </script>
+</body>
+
+</html>
