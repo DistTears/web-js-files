@@ -1,0 +1,52 @@
+<!-- 
+一.比较运算符：
+1.使用场景：
+用于做判断大小或者是否相等
+2.常见的比较运算符：
+> 左边是否大于右边
+< 左边是否小于右边
+>= 左边是否大于或等于右边
+<= 左边是否小于或等于右边
+== 左右两边值是否相等
+=== 左右两边是否类型和值都相等
+!== 左右两边是否不全等
+2.注意事项：
+(1).==有很多不确定因素，不建议使用，例如undefined == null (true)
+(2).NaN不等于任何数据，包括自己，NaN === NaN (false)
+3.拓展：
+(1).字符串类型的数据，按照ASCLL码值进行比较
+(2).中文也是按照字典顺序进行比较
+(3).小数尽量不要比较，会有精度问题
+===================================================================
+
+-->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>比较运算符</title>
+</head>
+
+<body>
+  <script>
+    // 比较运算符测试
+    console.log(3 > 5);//false
+    console.log(3 >= 3);//true
+    // == 测试
+    console.log(2 == '2');// true
+    // === 测试
+    console.log(2 === '2');//false
+    // NaN测试
+    console.log(NaN === NaN);//false
+    // 字符串测试
+    console.log('a' < 'b');//true
+
+
+
+
+  </script>
+</body>
+
+</html>
