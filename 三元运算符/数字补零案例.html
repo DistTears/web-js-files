@@ -1,0 +1,26 @@
+<!-- 
+一.数字补零案例：
+题目：输入一个数字，如果数字 < 10，那么就前面补零，例如 9 -> 09，否则不做任何操作
+================================================================================== 
+-->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+
+<body>
+  <script>
+    // 输入一个数字
+    let num = prompt('输入一个数字')
+    // 判断该数字是否 < 10 ，如果是并重新赋值给num
+    num = num < 10 ? 0 + num : num
+    // 打印重新赋值后的值
+    document.write(num)
+  </script>
+</body>
+
+</html>
