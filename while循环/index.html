@@ -1,0 +1,33 @@
+<!-- 
+一.while循环：
+1.基本语法：
+while (循环条件) {
+     要重复执行的代码(循环体)
+} 
+2.上述代码解释：
+(1).跟id语句很想，都要满足小括号里面的条件为true才会进入循环体执行代码
+(2).while大括号里代码执行完毕后不会跳出，而是继续回到小括号里判断条件是否满足，若满足又执行大括号里的代码
+然后再回到小括号判断条件，直到括号内条件不满足，跳出
+=============================================================================================================
+-->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>while循环</title>
+</head>
+
+<body>
+  <script>
+    // while循环测试-输出1-100的数字
+    let n = 1
+    while (n <= 100) {
+      document.write(n + '<br>')
+      n++
+    }
+  </script>
+</body>
+
+</html>
