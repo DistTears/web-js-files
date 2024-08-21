@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>渲染柱状图案例</title>
+  <style>
+    /* 设置大盒子样式 */
+    .box {
+      /* 设置基础样式 */
+      width: 700px;
+      height: 400px;
+      background-color: pink;
+      /* 设置边距 */
+      margin: 100px auto;
+      /* 设置弹性盒子 */
+      display: flex;
+      /* 设置主轴对齐 */
+      justify-content: space-around;
+      /* 设置侧轴对齐 */
+      align-items: flex-end;
+      /* 设置边界线 */
+      border-left: 3px solid black;
+      border-bottom: 3px solid black;
+    }
+
+    /* 设置小盒子统一样式 */
+    .box div {
+      /* 设置基础样式 */
+      background-color: skyblue;
+      /* 设置弹性盒子 */
+      display: flex;
+      /* 设置字体垂直居中 */
+      flex-direction: column;
+      /* 设置垂直对齐 */
+      justify-content: space-between;
+      /* 设置字体居中显示 */
+      text-align: center;
+    }
+
+    /* 设置标题样式 */
+    .box div h4 {
+      /* 设置边距 */
+      margin-bottom: -35px;
+    }
+
+    /* 设置展示数字样式 */
+    .box div span {
+      /* 设置边距 */
+      margin-top: -20px;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- 写死样式 -->
+  <!-- 创建一个大盒子 -->
+  <!-- <div class="box"> -->
+  <!-- 创建四个柱形小盒子 -->
+  <!-- <div style="height: 123px;">
+    <span>123</span>
+    <h4>第一季度</h4>
+  </div>
+  <div style="height: 206px;">
+    <span>123</span>
+    <h4>第二季度</h4>
+  </div>
+  <div style="height: 170px;">
+    <span>123</span>
+    <h4>第三季度</h4>
+  </div>
+  <div style="height: 340px;">
+    <span>340</span>
+    <h4>第四季度</h4>
+  </div>
+  </div> -->
+  <script>
+    //创建空数组
+    let arr = []
+    // 使用循环创建4个弹窗
+    for (let i = 1; i <= 4; i++) {
+      // 输入数据并保存进数组
+      arr.push(prompt(`请输入第${i}季度的数据`))
+      // 查看数组
+      console.log(arr);
+    }
+
+    // 这里要注意，由于CSS样式都是子代选择器，所以，
+    //想要重新渲染页面，就必须在.box父代里面
+    document.write(`<div class="box">`)
+
+    // 循环从数组提取数据，并动态渲染到页面中
+    for (let i = 0; i < arr.length; i++) {
+      document.write(`
+      <div style = "height: ${+arr[i]}px;" >
+      <span>${arr[i]}</span>
+      <h4>第${i + 1}季度</h4>
+      </div>
+      `)
+    }
+    document.write(`</div>`)
+  </script>
+</body>
+
+</html>
