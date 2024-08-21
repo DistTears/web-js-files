@@ -1,0 +1,46 @@
+<!-- 
+一.乘法表案例 
+-->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>乘法表</title>
+  <style>
+    /* 设置div属性 */
+    div {
+      /* 设置基本样式 */
+      height: 30px;
+      width: 100px;
+      border: 2px solid black;
+      display: inline-block;
+      line-height: 30px;
+      border-radius: 5px;
+      /* 设置间距 */
+      margin: 4px 4px;
+      /* 设置居中 */
+      text-align: center;
+      /* 设置阴影 */
+      box-shadow: 2px 2px 2px hsl(242, 88%, 47%);
+    }
+  </style>
+</head>
+
+<body>
+  <script>
+    // 外层循环,代表行
+    for (let i = 1; i <= 9; i++) {
+      // 内层循环，代表列
+      for (let j = 1; j <= i; j++) {
+        // 打印乘法表
+        document.write(`<div>${i} * ${j} = ${i * j}</div>`)
+      }
+      // 打印换行
+      document.write('<br>')
+    }
+  </script>
+</body>
+
+</html>
