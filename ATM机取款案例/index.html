@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ATM取款案例</title>
+</head>
+
+<body>
+  <script>
+    //初始金额
+    let money = 0
+    while (true) {
+      let n = +prompt(`请输入要进行操作的序号
+      1.存款
+      2.取款
+      3.查看余额
+      4.退出
+      `)
+      if (n === 4) {
+        break;
+      }
+      switch (n) {
+        // 1.存款
+        case 1:
+          let num1 = +prompt('请输入你要存储的金额')
+          money += num1
+          document.write(`${num1}已被存入您的账户` + '<br>')
+          break
+        // 2.取款
+        case 2:
+          let num2 = +prompt('请输入你要取出的金额')
+          money -= num2
+          document.write(`${num2}已从您的账户取出` + '<br>')
+          break
+        case 3:
+          // 3.查看余额
+          alert(`您当前用户余额为${money}`)
+          document.write(`您当前用户余额为${money}` + '<br>')
+          break
+      }
+
+    }
+
+  </script>
+</body>
+
+</html>
