@@ -1,0 +1,47 @@
+<!-- 
+一.对象的遍历：
+1.代码实现：
+for(let k in 对象名) {
+
+}
+2.说明：
+(1).for in语法中的k是一个遍历，在循环的过程中依次代表对象的属性名
+(2).由于k是遍历，所有必须使用[]语法解析
+(3).k是获得对象的属性名，对象名[k]是获得属性值
+3.注意：
+(1).一般不用这种方式遍历数组，主要是用来遍历对象
+(2).为什么不能用对象名.k的方法获取值，因为for in里面的变量k，带有引号
+========================================================================== 
+-->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>遍历对象</title>
+</head>
+
+<body>
+  <script>
+    // 创建对象
+    let obj = {
+      uname: '尘泪',
+      age: 18,
+      gender: '男'
+    }
+
+    // 遍历对象
+    for (let k in obj) {
+      // k是对象中的属性名
+      console.log(k);
+
+      // 使用k和对象名['属性名']的方法获取值
+      console.log(obj[k]);
+
+
+    }
+  </script>
+</body>
+
+</html>
