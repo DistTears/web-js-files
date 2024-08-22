@@ -1,0 +1,37 @@
+<!-- 
+一.内置对象 - 随机数函数
+1.方法名：
+Math.random() 
+2.作用：
+返回一个0 ~ 1之间，并且包括0，不包括1的随机小数 [0,)
+3.生产一个N~M之间整数的公式：
+Math.floor(Math.random()* (M - N + 1))+ N
+======================================================================
+-->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>随机数函数</title>
+</head>
+
+<body>
+  <script>
+    // 随机数函数测试
+
+    // 产生一个 0 ~ 10之间的数字
+    console.log(Math.random() * 10);
+
+    //产生一个0 ~ 10之间的整数
+    console.log(Math.floor(Math.random() * 11));
+
+    // 产生一个5 ~ 10之间的整数
+    console.log(Math.floor(Math.random() * 6) + 5);
+
+
+  </script>
+</body>
+
+</html>
