@@ -23,7 +23,7 @@ a {
     clear:both;
   }
   .clearfix {
-     *zoom:1;
+     zoom:1;
   }   
  
 
