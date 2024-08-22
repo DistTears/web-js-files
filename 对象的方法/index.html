@@ -1,0 +1,38 @@
+<!-- 
+ 一.对象的方法：
+ 1.介绍：
+ 数据行为性的信息称之为方法，如跑步，唱歌等，一般是动词性的，其本质是函数
+ 2.代码演示：
+ sayHi : function() {}
+ 3.特点：
+ (1).方法是由方法名和函数两部分构成，它们之间使用：分隔 
+ (2). 多个属性之间使用英文 , 分隔
+ (3). 方法是一复在对象中的函数
+ (4). 方法名可以使用""或"，一般情况下省略
+ =============================================================================
+-->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>对象的方法</title>
+</head>
+
+<body>
+  <script>
+    // 创建一个对象
+    let obj = {
+      uname: '刘德华',
+      song: function () {
+        console.log('冰雨');
+      }
+    }
+
+    // 调用对象中的方法
+    obj.song()
+  </script>
+</body>
+
+</html>
