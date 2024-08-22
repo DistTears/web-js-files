@@ -1,0 +1,37 @@
+<!-- 
+一.变量声明const优先：
+1.原因：
+(1).const 语义化更好 
+(2). 很多变量我们声明的时候就知道他不会被改变了，那为什么不同const呢
+(3). 实际开发中也是，react框架，基本都是const
+2.建议：
+有了变量献给const，如果发现它后面是要修改的，再改为let
+3.引用数据类型都可以使用const：
+因为引用数据类型本质上是地址，添加删除元素并不改变地址
+===============================================================================
+-->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>const测试</title>
+</head>
+
+<body>
+  <script>
+    // const可以给任意的引用数据类型
+    const arr = [1, 2, 3]
+    // 因为引用数据类型是地址，添加删除元素不影响地址
+    arr.push(4)//不报错
+
+    // const可以给不被改变的基本数据类型
+    const i = 1
+
+    // i被修改会报错
+    i = 2
+  </script>
+</body>
+
+</html>
