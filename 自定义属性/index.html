@@ -1,0 +1,44 @@
+<!-- 
+一.自定义属性：
+1.什么是标准属性：
+标签天生自带的属性 比如class id title 
+2.自定义属性：
+特点：
+(1).在和她们l中退出来专门的data-自定义属性 
+(2). 在标签上一律以data-开头
+(3). 在DOM对象上一律以dataset方式获取
+3.代码演示：
+(1).//直接以行内样式 以data-开头添加自定义属性
+<div data-id = "1"></div>
+(2).//在script中使用DOM对象.dataset的方式获取该对象的所有自定义属性
+const one = document.querySelector('div')
+one.dataset
+(3).//one.dataset是一个数组，以.方式获取到其指定属性
+one.dataset.id
+=========================================================================
+-->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>自定义属性</title>
+</head>
+
+<body>
+  <!-- 创建一个盒子，并为其添加自定义属性 -->
+  <div data-id="1">1</div>
+  <script>
+    // 获取DOM对象
+    const div = document.querySelector('div')
+    // 使用DOM对象.dataset方式获取自定义属性数组
+    console.log(div.dataset);
+    // 使用DOM对象.dataset.id方式获取自定义属性的值
+    console.log(div.dataset.id);//1
+
+
+  </script>
+</body>
+
+</html>
