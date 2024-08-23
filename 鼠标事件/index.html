@@ -1,0 +1,56 @@
+<!-- 
+一.鼠标事件：
+1.鼠标点击事件：
+click
+2.鼠标划入事件：
+mouseenter
+3.鼠标离开事件
+mouseleave
+============================================ 
+-->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <style>
+    div {
+      /* 设置基础样式 */
+      width: 200px;
+      height: 200px;
+      background-color: pink;
+      margin: 100px auto;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- 创建一个盒子 -->
+  <div></div>
+
+  <script>
+    // 为盒子添加三种鼠标事件
+
+    // 获取盒子DOM对象
+    const div = document.querySelector('div')
+
+    // 鼠标单击事件
+    div.addEventListener('click', function () {
+      alert('鼠标单击')
+    })
+
+    // 鼠标划入事件
+    div.addEventListener('mouseenter', function () {
+      alert('鼠标划入')
+    })
+
+    // 鼠标离开事件
+    div.addEventListener('mouseleave', function () {
+      alert('鼠标离开')
+    })
+  </script>
+</body>
+
+</html>
