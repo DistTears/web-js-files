@@ -1,0 +1,49 @@
+<!-- 
+一.键盘事件：
+1.键盘按下：
+keydown
+2.键盘弹起：
+keyup
+3.用户输入文本：
+input
+=========================================================
+-->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>键盘事件</title>
+</head>
+
+<body>
+  <!-- 创建输入框 -->
+  <input type="text">
+  <script>
+    // 获取输入框DOM对象
+    const input = document.querySelector('input')
+
+    // 添加键盘事件
+
+    // 键盘按下
+    input.addEventListener('keydown', function () {
+      console.log('键盘按下');
+
+    })
+
+    // 键盘弹起
+    input.addEventListener('keyup', function () {
+      console.log('键盘弹起');
+
+    })
+
+    // 键盘输入
+    input.addEventListener('input', function () {
+      console.log('键盘输入');
+
+    })
+  </script>
+</body>
+
+</html>
