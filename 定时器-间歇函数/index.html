@@ -1,0 +1,49 @@
+<!-- 
+一.间歇函数：
+1.开启定时器
+(1).代码：
+setInterval(函数名,间隔时间)
+(2).作用：
+每隔一段时间调用这个函数
+(3).说明：
+---间隔时间单位是毫秒 
+---函数名不需要带()
+---定时器返回的是一个id数字
+2.关闭定时器：
+(1).代码演示：
+let 变量名 = setInterval(函数,间隔时间)
+clearInterval(变量名)
+============================================================ 
+-->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>间歇函数</title>
+</head>
+
+<body>
+  <script>
+    // 间歇函数的测试
+
+    // 开启间歇函数(匿名函数版)
+    let n = setInterval(function () {
+      console.log('间歇函数-匿名函数版');
+    }, 1000)
+
+    // 开启间歇函数(函数调用版)
+    function fun() {
+      console.log('间歇函数-函数调用版');
+    }
+    // 注意次数函数一定不要带()
+    let m = setInterval(fun, 1000)
+
+    // 关闭间歇函数
+    clearInterval(n)
+    clearInterval(m)
+  </script>
+</body>
+
+</html>
