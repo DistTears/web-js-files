@@ -1,0 +1,40 @@
+<!-- 
+一.焦点事件：
+1.聚焦：
+focus
+2.失焦
+blur
+======================================================= 
+-->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>焦点事件</title>
+</head>
+
+<body>
+  <!-- 创建一个文本框 -->
+  <input type="text">
+
+  <script>
+    // 获取文本框DOM对象
+    const input = document.querySelector('input')
+    // 为文本框设置焦点事件
+
+    // 聚焦
+    input.addEventListener('focus', function () {
+      alert('聚焦')
+    })
+
+    // 失焦
+    input.addEventListener('blur', function () {
+      alert('失焦')
+    })
+
+  </script>
+</body>
+
+</html>
