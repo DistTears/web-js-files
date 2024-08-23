@@ -1,0 +1,70 @@
+<!-- 
+一.操作表单元素属性：
+1.获取：
+DOM对象.属性名 
+2.设置：
+DOM对象.属性名 = 新值
+3.说明：
+(1).表单很多情况，也需要修改属性，比如点击严谨，可以看到密码，本质是把表单类型，转为文本框
+(2).正常的有属性有取值的，跟其他标签属性没有任何区别
+=============================================================================================
+二.input 输入框：
+1.value：
+此属性可以获取到输入框中输入的内容
+2.type：
+此属性具有两个值(password,text，checkBox),当为text文本显示，当输入password时文本隐藏
+=============================================================================================
+三.特殊的属性：(disabled,checked,selected:)
+1.介绍：
+表单属性中添加就有效果，移除就没有效果，一律使用布尔值表示，如果使用true代表添加该属性，
+那么false就代表移除了该属性
+2.举例：
+input 的属性type 为 checkBox 复选框的时候，属性checked设置为true，复选框就会被选中
+button 的属性 disabled ，值为true的时候，按钮不能使用，不能被点击，值默认为false，可点击
+=============================================================================================
+
+-->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>操作表单的属性</title>
+</head>
+
+<body>
+
+  <!-- 创建一个输入框 -->
+  <input type="text" value="111" class="text">
+
+  <!-- 创建一个复选框 -->
+  <input type="checkbox" class="box">
+
+  <!-- 创建一个按钮 -->
+  <button>按钮</button>
+  <script>
+    // 表单属性的操作测试
+
+    // 1.获取输入框的值
+    const text = document.querySelector('.text')
+    let value = text.value
+    console.log(value);
+
+    // 2.设置复选框被选中
+    const check1 = document.querySelector('.box')
+    console.log(check1.checked);
+
+    check1.checked = true
+
+    // 3.设置按钮不可使用
+    const btn = document.querySelector('button')
+    console.log(btn.disabled);
+
+    btn.disabled = true
+
+
+  </script>
+</body>
+
+</html>
