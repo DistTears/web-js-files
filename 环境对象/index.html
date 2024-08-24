@@ -1,0 +1,41 @@
+<!-- 
+ 一.环境对象：-this
+ 1.什么是环境对象：
+ 指的是函数内部特殊的变量this，它代表着当前函数运行时所处的环境
+ 2.作用：
+ 弄清楚this的指向，可以让我们代码更简洁
+ 3.说明：
+ (1).函数的调用方式不同，this指代的对象也不同
+ (2).谁调用，this就是水，是判断this指向的粗略规则
+ ========================================================================== 
+-->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>环境对象this</title>
+</head>
+
+<body>
+  <!-- 创建一个按钮 -->
+  <button>按钮</button>
+  <script>
+    // this环境对象测试
+    // 获取按钮DOM对象
+    const btn = document.querySelector('button')
+
+    // 添加点击事件
+    btn.addEventListener('click', function () {
+      console.log('点击')
+      // DOM对象调用法：
+      // btn.style.color = 'red'
+
+      // this对象调用法：
+      this.style.color = 'red'
+    })
+  </script>
+</body>
+
+</html>
