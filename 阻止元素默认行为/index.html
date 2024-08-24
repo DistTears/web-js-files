@@ -1,0 +1,39 @@
+<!-- 
+ 一.阻止元素默认行为：
+ 1.场景：
+ 表单数据不满足条件的时候，不允许提交数据
+ 2.语法：
+ 为元素添加事件，并使用事件对象：
+ e.preventDefault()
+ ===============================================================================
+-->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+
+<body>
+  <form action="http://www.itcast.cn">
+    <input type="submit" value="免费注册">
+  </form>
+  <a href="http://www.baidu.com">百度一下</a>
+  <script>
+    const form = document.querySelector('form')
+    form.addEventListener('submit', function (e) {
+      // 阻止默认行为  提交
+      e.preventDefault()
+    })
+
+    const a = document.querySelector('a')
+    a.addEventListener('click', function (e) {
+      e.preventDefault()
+    })
+  </script>
+</body>
+
+</html>
