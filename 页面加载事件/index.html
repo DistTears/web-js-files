@@ -1,0 +1,45 @@
+<!-- 
+一.页面加载事件：
+1.作用：
+加载外部资源(如：图片，外联CSS和JS)加载完毕时出发的事件
+2.事件名：
+load
+3.实现：
+给window添加load事件
+4.代码实现：
+//页面加载事件
+window.addEventListener('load',function () {//执行的代码}) 
+5.注意：
+不光可以监听整个页面资源加载完毕，也可以针对某个资源邦栋load事件
+=====================================================================================
+二.另外的页面加载事件：
+1.事件名：
+DOMContentLoaded
+2.实现：
+给document添加DOMContentLoaded事件
+3.代码：
+document.addEventListener('DOMContentLoaded',function() {})
+=====================================================================================
+-->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>页面加载事件</title>
+  <script>
+    // 提前在这里做页面加载事件，提前加载所需资源
+    const img = document.querySelector('img')
+    img.addEventListener('load', function () {
+      //执行函数
+      alert('页面加载中')
+    })
+  </script>
+</head>
+
+<body>
+
+</body>
+
+</html>
