@@ -1,0 +1,45 @@
+<!-- 
+一.页面尺寸事件：
+1.在窗口尺寸改变的时候触发事件：resize
+(1).代码：
+window.addEventListener('resize',function() {})
+(2).检测屏幕宽度代码：
+document.documentElement.clientWidth
+(3).获取元素宽高：(获取元素的可见部分宽高，不包含边框，margin，滚动条)
+clientWidth和ClientHeight
+===================================================================
+
+-->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <style>
+    div {
+      display: inline-block;
+      /* width: 200px; */
+      height: 200px;
+      background-color: pink;
+      padding: 10px;
+      border: 20px solid red;
+    }
+  </style>
+</head>
+
+<body>
+  <div>123123123123123123123123123123123123123</div>
+  <script>
+    const div = document.querySelector('div')
+    console.log(div.clientWidth)
+    // resize 浏览器窗口大小发生变化的时候触发的事件
+    window.addEventListener('resize', function () {
+      console.log(1)
+    })
+  </script>
+</body>
+
+</html>
