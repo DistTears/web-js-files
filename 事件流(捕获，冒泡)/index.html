@@ -1,0 +1,98 @@
+<!-- 
+一.事件流：
+1.什么是事件流：
+事件流真的是事件完整执行过程中的流动路径
+2.事件流经过两个阶段；
+(1).捕获
+---从大到小
+(2).冒泡
+---从小到大
+=========================================================================================
+二.事件捕获：
+1.概念：
+从COM的根元素开始去执行对应的事件(从外向里)
+2.代码：
+DOM.addEventListener(事件类型,事件处理函数,是否使用捕获机制)
+3.说明：
+(1).addEventListener第三个参数传入true代表是捕获阶段出发(很少使用)
+(2).若传入false代表冒泡阶段出发，默认就是false
+(3).若使用L0事件监听，则只有冒泡阶段，没有捕获
+=========================================================================================
+三.事件冒泡：
+1.概念：
+当一个元素的事件被出发时，同样的事件将会在该元素的所有祖先元素中依次被出发，这一过程称为事件冒泡
+2.说明：
+(1).事件冒泡默认是存在的
+=========================================================================================
+四.组织事件冒泡：
+1.问题：
+因为默认就有冒泡模式的存在，所以容易导致事件影响到父级元素
+2.需求：
+若想把事件就限制在当前元素内，就需要组织事件冒泡
+3.前提：
+阻止事件冒泡需要拿到事件对象
+4.语法：
+事件对象.stopPropagation()
+5.注意：
+此方法不仅可以阻止冒泡还可以阻止捕获
+=========================================================================================
+
+-->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>事件流(捕获和冒泡)</title>
+  <style>
+    .father {
+      width: 500px;
+      height: 500px;
+      background-color: pink;
+    }
+
+    .son {
+      width: 200px;
+      height: 200px;
+      background-color: blue;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- 创建父子盒子 -->
+  <div class="father">
+    <div class="son"></div>
+  </div>
+  <script>
+    // 事件流的测试
+
+    // 为监听事件的第三个参数设置true，即设置捕获事件发生
+    // 给爷爷类添加事件监听
+
+    // 获取DOM元素
+    const father = document.querySelector('.father')
+    const son = document.querySelector('.son')
+    document.addEventListener('click', function () {
+      alert('我是爷爷')
+    })
+
+    // 给父亲类添加事件监听
+    father.addEventListener('click', function () {
+      alert('我是父亲')
+    })
+
+    // 给儿子类添加事件监听
+    son.addEventListener('click', function (e) {
+      alert('我是儿子')
+
+      // 设置取消捕获以及冒泡事件的发生，必须使用事件对象
+      e.stopPropagation()
+    })
+
+
+  </script>
+</body>
+
+</html>
