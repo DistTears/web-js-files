@@ -1,0 +1,56 @@
+<!-- 
+一.map方法：
+1.使用场景：
+map可以遍历数组处理数据，并且返回新的数组
+2.说明：
+(1).map也被为映射，映射是个术语，指两个元素的集之间元素相互对应的关系 
+(2). map重点在于有返回值，forEach没有返回值
+=============================================================================
+二.join方法：
+1.作用：
+join()方法用于把数组中的所有元素转换一个字符串
+2.语法：
+数组.join('')
+3.参数说明：
+数组元素是通过参数里面指定的分隔符进行分隔的，空字符串('')，则所有元素之间没有任何字符
+=============================================================================
+
+-->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+
+<body>
+  <script>
+
+    const arr = ['red', 'blue', 'green']
+    // map 方法也是遍历  处理数据  可以返回一个数组
+    const newArr = arr.map(function (item, i) {
+      // console.log(item)  // 数组元素  'red'
+      // console.log(i)  // 下标
+      return item + '老师'
+    })
+    console.log(newArr)
+
+
+    ['red老师', 'blue老师', 'green老师']
+
+
+    const arr1 = [10, 20, 30]
+    const newArr1 = arr1.map(function (item) {
+      return item + 10
+    })
+    console.log(newArr1)
+
+    const arr2 = ['red', 'blue', 'green']
+    // 把数组元素转换为字符串
+    console.log(arr2.join('*')) 
+  </script>
+</body>
+
+</html>
