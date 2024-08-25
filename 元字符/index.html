@@ -1,0 +1,149 @@
+<!-- 
+一.元字符的分类：
+1.边界符：
+表示位置，开头和结尾，必须用什么开头，用什么结尾
+2.量词：
+表示重复次数
+3.字符类：
+比如 \d  表示 0~9
+================================================================================
+二.元字符 - 边界符：
+1.介绍：
+正则表达式中的边界符（位置符）用来提示字符所处的位置，主要有两个字符
+2.边界符：
+(1).^
+表示匹配行首的文本(从谁开始)
+(2).$
+表示匹配行尾的文本(以谁结束)
+注意：如果 ^ 和 $ 在一起，表示必须是精确匹配。
+================================================================================
+三.元字符 - 量词：
+1.介绍：
+量词用来 设定某个模式出现的次数
+2.量词分类：
+* 重复零次或者更多次
++ 重复一次或者更多次
+? 重复零次或者一次
+{n} 重复n次
+{n,}重复n次或者更多次
+{n,m}重复n到m次
+注意：逗号左右两侧千万不要出现空格
+================================================================================
+四.元字符 - 字符类：
+1.[ ]  匹配字符集合
+ 后面的字符串只要包含 [ ] 中任意一个字符，都返回 true 。
+2. [ ]   里面加上 -  连字符  
+使用连字符 - 表示一个范围
+ 比如：
+多一句没有，少一句不行，用最短时间，教会最实用的技术！
+Ø [a-z]  表示 a 到 z 26个英文字母都可以
+Ø [a-zA-Z]   表示大小写都可以
+Ø [0-9]  表示 0~9 的数字都可以
+3. [ ]   里面加上 ^  取反符号  
+ [^a-z] 匹配除了小写字母以外的字符
+ 注意：注意要写到中括号里面
+4. .点
+ . 匹配除换行符之外的任何单个字符
+-->
+!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+
+<body>
+  <script>
+    // 元字符
+
+    // console.log(/哈/.test('哈')) // true
+    // console.log(/哈/.test('哈哈')) // true
+    // console.log(/哈/.test('二哈')) // true
+    // console.log('------------------')
+    // // 1. 边界符
+    // console.log(/^哈/.test('哈')) // true
+    // console.log(/^哈/.test('哈哈')) // true
+    // console.log(/^哈/.test('二哈')) // flase
+    // console.log(/^哈$/.test('哈')) // true  只有这种情况为true 否则全是false
+    // console.log(/^哈$/.test('哈哈')) // false
+    // console.log(/^哈$/.test('二哈')) // false
+
+    // console.log('------------------')
+    // //  量词 * 类似 >=0 次
+    // console.log(/^哈$/.test('哈')) // true
+    // console.log(/^哈*$/.test('')) // true
+    // console.log(/^哈*$/.test('哈')) // true
+    // console.log(/^哈*$/.test('哈哈')) // true
+    // console.log(/^哈*$/.test('二哈很傻')) //  false
+    // console.log(/^哈*$/.test('哈很傻')) //  false
+    // console.log(/^哈*$/.test('哈很哈')) // false
+    // console.log('------------------')
+    // //  量词 + 类似 >=1 次
+    // console.log(/^哈$/.test('哈')) // true
+    // console.log(/^哈+$/.test('')) // false
+    // console.log(/^哈+$/.test('哈')) // true
+    // console.log(/^哈+$/.test('哈哈')) // true
+    // console.log(/^哈+$/.test('二哈很傻')) //  false
+    // console.log(/^哈+$/.test('哈很傻')) //  false
+    // console.log(/^哈+$/.test('哈很哈')) // false
+
+    // console.log('------------------')
+    // console.log('------------------')
+    // //  量词 ? 类似  0 || 1
+    // console.log(/^哈?$/.test('')) // true
+    // console.log(/^哈?$/.test('哈')) // true
+    // console.log(/^哈?$/.test('哈哈')) // true
+    // console.log(/^哈?$/.test('二哈很傻')) //  false
+    // console.log(/^哈?$/.test('哈很傻')) //  false
+    // console.log(/^哈?$/.test('哈很哈')) // false
+
+
+    // 量词 {n} 写几，就必须出现几次
+    console.log(/^哈{4}$/.test('哈'))
+    console.log(/^哈{4}$/.test('哈哈'))
+    console.log(/^哈{4}$/.test('哈哈哈'))
+    console.log(/^哈{4}$/.test('哈哈哈哈'))
+    console.log(/^哈{4}$/.test('哈哈哈哈哈'))
+    console.log(/^哈{4}$/.test('哈哈哈哈哈哈'))
+    console.log('------------------')
+    // 量词 {n,}   >=n
+    console.log(/^哈{4,}$/.test('哈'))
+    console.log(/^哈{4,}$/.test('哈哈'))
+    console.log(/^哈{4,}$/.test('哈哈哈'))
+    console.log(/^哈{4,}$/.test('哈哈哈哈'))
+    console.log(/^哈{4,}$/.test('哈哈哈哈哈'))
+    console.log(/^哈{4,}$/.test('哈哈哈哈哈哈'))
+    console.log('------------------')
+    // 量词 {n,m}  逗号左右两侧千万不能有空格    >=n && <= m
+    console.log(/^哈{4,6}$/.test('哈'))
+    console.log(/^哈{4,6}$/.test('哈哈'))
+    console.log(/^哈{4,6}$/.test('哈哈哈'))
+    console.log(/^哈{4,6}$/.test('哈哈哈哈'))
+    console.log(/^哈{4,6}$/.test('哈哈哈哈哈'))
+    console.log(/^哈{4,6}$/.test('哈哈哈哈哈哈'))
+    console.log(/^哈{4,6}$/.test('哈哈哈哈哈哈哈'))
+    console.log('------------------')
+    // 字符类   [abc]  只选1个
+    console.log(/^[abc]$/.test('a'))  // true
+    console.log(/^[abc]$/.test('b'))  // true
+    console.log(/^[abc]$/.test('c'))  // true
+    console.log(/^[abc]$/.test('ab'))  // false
+    console.log(/^[abc]{2}$/.test('ab'))  // true
+    console.log('------------------')
+    // 字符类   [a-z]  只选1个
+    console.log(/^[A-Z]$/.test('p'))  // false
+    console.log(/^[A-Z]$/.test('P'))  // true
+    console.log(/^[0-9]$/.test(2))  // true
+    console.log(/^[a-zA-Z0-9]$/.test(2))  // true
+    console.log(/^[a-zA-Z0-9]$/.test('p'))  // true
+    console.log(/^[a-zA-Z0-9]$/.test('P'))  // true
+    console.log('------------------')
+
+  </script>
+
+</body>
+
+</html>
