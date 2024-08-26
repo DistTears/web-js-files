@@ -1,0 +1,43 @@
+<!-- 
+一.展开运算符：
+1.作用：
+展开运算符(…),将一个数组进行展开
+2.使用场景：
+求数组最大值(最小值)、合并数组等
+3.说明：
+ 不会修改原数组
+4.与剩余参数的区别：
+剩余参数：函数参数使用，得到真数组
+展开运算符：数组中使用，数组展开
+==========================================================
+-->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>展开运算符</title>
+</head>
+
+<body>
+  <script>
+    // ===============展开运算符的测试==================
+    // 声明2个数组
+    let arr = [1, 2, 3, 4, 5]
+    let arr1 = [6, 7, 8, 9]
+    // 展开运算符展开数组
+    console.log(...arr);
+    // 使用展开后的数据，来查看数组中的最小值，最大值，合并数组
+    // 最大值
+    console.log(Math.max(...arr));
+    //最小值
+    console.log(Math.min(...arr));
+    // 合并数组
+    console.log([...arr, ...arr1]);
+
+
+  </script>
+</body>
+
+</html>
